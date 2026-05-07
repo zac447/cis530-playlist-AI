@@ -1,0 +1,6 @@
+seed,system,composite_relevance,profile_similarity,genre_match_rate,artist_diversity,mean_popularity
+530,feature_genre_ablation,0.966773016,0.95253288,1.0,0.8,23.6
+530,feature_only_ablation,0.685591732,0.97941676,0.0,1.0,29.5
+530,full_zactify,0.95802254,0.9400322000000001,1.0,1.0,20.1
+530,genre_popularity_baseline,0.830905844,0.7584369200000001,1.0,0.7,76.19999999999999
+530,popularity_baseline,0.52400768,0.7485824000000001,0.0,0.6,99.0

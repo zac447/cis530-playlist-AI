@@ -55,6 +55,8 @@ def score_candidate(candidate, user_profile, artist_usage=None):
     )
 
     return {
+        "track_id": candidate.get("track_id", ""),
+        "spotify_uri": candidate.get("spotify_uri", ""),
         "track_name": candidate["track_name"],
         "artists": candidate["artists"],
         "track_genre": candidate["track_genre"],

@@ -6,7 +6,7 @@ from load_catalog import load_tracks
 from recommend import recommend_tracks
 
 
-DEFAULT_CATALOG = Path(__file__).resolve().parent.parent / "data" / "sample_catalog.csv"
+DEFAULT_CATALOG = Path(__file__).resolve().parent.parent / "kaggledata" / "dataset.csv"
 DEFAULT_USER_HISTORY = Path(__file__).resolve().parent.parent / "data" / "sample_user_top_tracks.csv"
 
 
@@ -41,7 +41,8 @@ def main():
         components = recommendation["components"]
         print(
             f"{index}. {recommendation['track_name']} - {recommendation['artists']} "
-            f"[genre={recommendation['track_genre']}, score={recommendation['score']}]"
+            f"[genre={recommendation['track_genre']}, score={recommendation['score']}, "
+            f"uri={recommendation['spotify_uri']}]"
         )
         print(
             "   "

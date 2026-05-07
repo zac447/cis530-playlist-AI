@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 FEATURE_FIELDS = ("danceability", "energy", "valence", "tempo", "popularity")
-TEXT_FIELDS = ("track_name", "artists", "track_genre")
+TEXT_FIELDS = ("track_id", "track_name", "artists", "track_genre")
 
 
 def _as_float(row, field_name):
@@ -21,7 +21,11 @@ def _normalize_text(value):
 
 
 def normalize_track(row):
+    track_id = _normalize_text(row.get("track_id"))
+
     return {
+        "track_id": track_id,
+        "spotify_uri": f"spotify:track:{track_id}" if track_id else "",
         "track_name": _normalize_text(row.get("track_name")),
         "artists": _normalize_text(row.get("artists")),
         "track_genre": _normalize_text(row.get("track_genre")),
